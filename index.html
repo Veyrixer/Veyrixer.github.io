@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://images.unsplash.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=5">
   <script type="importmap">
     { "imports": {
       "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
@@ -32,6 +32,7 @@
       <a href="#inmersion">Sumergirse</a>
       <a href="#mundos">Mundos</a>
       <a href="#contacto">Sobre mí</a>
+      <button type="button" class="sound" id="sound" aria-pressed="true" aria-label="Silenciar sonidos"><i></i><i></i><i></i><i></i></button>
       <a class="btn" href="#contacto">Hablemos ↓</a>
     </div>
   </nav>
@@ -100,6 +101,8 @@
       <ul class="roles">
         <li>Ingeniería en IA</li>
         <li>Ingeniería inversa</li>
+        <li>Programación</li>
+        <li>Ciberseguridad</li>
       </ul>
       <div class="orbit">
         <ul class="skills" aria-label="Lenguajes que controlo">
@@ -124,7 +127,11 @@
       <a class="handle" href="https://www.instagram.com/biqk/" target="_blank" rel="noopener">@biqk <span>↗</span></a>
     </div>
     <div class="wordmark wrap"><canvas id="wordmark" role="img" aria-label="Veyrixer"></canvas></div>
-    <div class="foot wrap"><span>© <span id="year"></span> VEYRIXER</span><span>FOTOS: UNSPLASH</span><a href="#inicio">ARRIBA ↑</a></div>
+    <div class="foot wrap"><span>© <span id="year"></span> VEYRIXER</span><span class="legal-links">
+        <button type="button" data-legal="privacidad">PRIVACIDAD</button>
+        <button type="button" data-legal="cookies">COOKIES</button>
+        <button type="button" data-legal="aviso">AVISO LEGAL</button>
+      </span><a href="#inicio">ARRIBA ↑</a></div>
   </footer>
 
   <dialog class="site" id="site" aria-labelledby="site-title">
@@ -146,11 +153,71 @@
     </div>
   </dialog>
 
+  <aside class="cookie" id="cookie" aria-label="Aviso de cookies" hidden>
+    <p>Esta web no usa cookies de publicidad ni de analítica.</p>
+    <div>
+      <button type="button" class="btn primary" id="cookie-ok">Entendido</button>
+      <button type="button" class="btn" data-legal="cookies">Más información</button>
+    </div>
+  </aside>
+
+  <dialog class="legal" id="legal" aria-label="Información legal">
+    <div class="legal-bar">
+      <div role="group" aria-label="Apartados">
+        <button type="button" data-tab="privacidad">Privacidad</button>
+        <button type="button" data-tab="cookies">Cookies</button>
+        <button type="button" data-tab="aviso">Aviso legal</button>
+      </div>
+      <button type="button" data-legal-close aria-label="Cerrar">✕</button>
+    </div>
+    <div class="legal-body">
+      <article id="legal-privacidad">
+        <h3>Política de privacidad</h3>
+        <h4>Responsable</h4>
+        <p>Veyrixer. Contacto: Instagram <a href="https://www.instagram.com/biqk/" target="_blank" rel="noopener">@biqk</a>.</p>
+        <h4>Qué datos se tratan</h4>
+        <p>Esta web no tiene formularios, registro ni analítica, y no recoge datos para guardarlos. Si me escribes por Instagram, usaré lo que me envíes solo para responderte, y se aplica además la política de privacidad de Instagram.</p>
+        <h4>Servicios de terceros</h4>
+        <p>Para mostrar la página, tu navegador se conecta con estos proveedores, que reciben datos técnicos como tu dirección IP y el tipo de navegador:</p>
+        <ul>
+          <li>GitHub Pages: alojamiento de la web.</li>
+          <li>Google Fonts: tipografías.</li>
+          <li>jsDelivr: librería de gráficos 3D.</li>
+          <li>Unsplash: fotografías.</li>
+        </ul>
+        <p>Algunos de estos proveedores pueden tratar datos fuera del Espacio Económico Europeo, según sus propias políticas.</p>
+        <h4>Tus derechos</h4>
+        <p>Puedes pedir el acceso, la rectificación, la supresión, la limitación o la portabilidad de tus datos, y oponerte a su tratamiento, escribiendo al contacto indicado. También puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
+      </article>
+      <article id="legal-cookies">
+        <h3>Política de cookies</h3>
+        <p>Esta web no instala cookies propias, de publicidad ni de analítica.</p>
+        <h4>Almacenamiento en tu navegador</h4>
+        <p>Si pulsas «Entendido» en el aviso, se guarda en tu navegador el dato <code>veyrixer-aviso</code> para no volver a mostrarlo. Si usas el botón de sonido, se guarda <code>veyrixer-sonido</code> para recordar tu elección. No te identifican ni se envían a nadie. Puedes borrarlos desde los ajustes del navegador.</p>
+        <h4>Enlaces externos</h4>
+        <p>Al abrir Instagram sales de esta web y se aplican las cookies y políticas de Instagram.</p>
+      </article>
+      <article id="legal-aviso">
+        <h3>Aviso legal</h3>
+        <h4>Titular</h4>
+        <p>Veyrixer. Contacto: Instagram <a href="https://www.instagram.com/biqk/" target="_blank" rel="noopener">@biqk</a>.</p>
+        <h4>Objeto</h4>
+        <p>Web de presentación personal y de diseño de páginas web.</p>
+        <h4>Contenidos</h4>
+        <p>Los conceptos de diseño que se muestran son ejemplos y no corresponden a clientes ni marcas reales. Las fotografías pertenecen a sus autores y se usan según su licencia. El diseño y el código propios son de Veyrixer.</p>
+        <h4>Responsabilidad</h4>
+        <p>Veyrixer no responde del contenido ni del funcionamiento de las webs externas enlazadas.</p>
+      </article>
+    </div>
+  </dialog>
+
   <div class="cursor" aria-hidden="true"><span></span></div>
 
-  <script src="main.js?v=3"></script>
-  <script src="effects.js?v=3"></script>
-  <script src="motion.js?v=3"></script>
-  <script type="module" src="scene.js?v=3"></script>
+  <script src="main.js?v=5"></script>
+  <script src="legal.js?v=5"></script>
+  <script src="effects.js?v=5"></script>
+  <script src="motion.js?v=5"></script>
+  <script src="sound.js?v=5"></script>
+  <script type="module" src="scene.js?v=5"></script>
 </body>
 </html>
