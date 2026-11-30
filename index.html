@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://images.unsplash.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=3">
   <script type="importmap">
     { "imports": {
       "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
@@ -31,6 +31,7 @@
     <div class="menu">
       <a href="#inmersion">Sumergirse</a>
       <a href="#mundos">Mundos</a>
+      <a href="#contacto">Sobre mí</a>
       <a class="btn" href="#contacto">Hablemos ↓</a>
     </div>
   </nav>
@@ -94,22 +95,33 @@
   </main>
 
   <footer id="contacto">
-    <div class="contact wrap">
-      <h2>¿Creamos<br><em>la tuya?</em></h2>
-      <p class="chosen" id="chosen" hidden></p>
-      <a class="insta" id="insta" href="https://www.instagram.com/biqk/" target="_blank" rel="noopener" aria-label="Escríbeme en Instagram: @biqk (se abre en una pestaña nueva)">
-        <span class="insta-tile">
-          <span class="insta-ring"></span>
-          <span class="insta-face"></span>
-          <svg viewBox="0 0 100 100" aria-hidden="true">
-            <rect x="12" y="12" width="76" height="76" rx="23"/>
-            <circle cx="50" cy="50" r="18"/>
-            <circle class="point" cx="72" cy="28" r="5.5"/>
-          </svg>
-        </span>
-        <strong>@biqk</strong>
-        <small>Escríbeme por Instagram ↗</small>
-      </a>
+    <div class="about wrap">
+      <h2>Sobre <em>mí.</em></h2>
+      <ul class="roles">
+        <li>Ingeniería en IA</li>
+        <li>Ingeniería inversa</li>
+      </ul>
+      <div class="orbit">
+        <ul class="skills" aria-label="Lenguajes que controlo">
+          <li>C++</li>
+          <li>Python</li>
+          <li>Java</li>
+          <li>C#</li>
+        </ul>
+        <a class="insta" id="insta" href="https://www.instagram.com/biqk/" target="_blank" rel="noopener" aria-label="Instagram @biqk (se abre en una pestaña nueva)">
+          <span class="insta-tile">
+            <span class="insta-ring"></span>
+            <span class="insta-face"></span>
+            <!-- Los colores van en el propio SVG para que nunca se vea negro -->
+            <svg viewBox="0 0 100 100" width="100" height="100" fill="none" stroke="#fff" stroke-width="7" aria-hidden="true">
+              <rect x="12" y="12" width="76" height="76" rx="23"/>
+              <circle cx="50" cy="50" r="18"/>
+              <circle cx="72" cy="28" r="5.5" fill="#fff" stroke="none"/>
+            </svg>
+          </span>
+        </a>
+      </div>
+      <a class="handle" href="https://www.instagram.com/biqk/" target="_blank" rel="noopener">@biqk <span>↗</span></a>
     </div>
     <div class="wordmark wrap"><canvas id="wordmark" role="img" aria-label="Veyrixer"></canvas></div>
     <div class="foot wrap"><span>© <span id="year"></span> VEYRIXER</span><span>FOTOS: UNSPLASH</span><a href="#inicio">ARRIBA ↑</a></div>
@@ -136,9 +148,9 @@
 
   <div class="cursor" aria-hidden="true"><span></span></div>
 
-  <script src="main.js"></script>
-  <script src="effects.js"></script>
-  <script src="motion.js"></script>
-  <script type="module" src="scene.js"></script>
+  <script src="main.js?v=3"></script>
+  <script src="effects.js?v=3"></script>
+  <script src="motion.js?v=3"></script>
+  <script type="module" src="scene.js?v=3"></script>
 </body>
 </html>

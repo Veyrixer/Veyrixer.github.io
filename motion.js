@@ -148,6 +148,33 @@
     drop(trail.clientWidth * (0.5 + Math.sin(t) * 0.34), trail.clientHeight * (0.5 + Math.cos(t * 1.4) * 0.28));
   }, 520);
 
+  /* ---------- Lenguajes en órbita 3D alrededor de Instagram ---------- */
+  const orbit = $(".orbit"), skills = [...$$(".skills li")];
+  let turn = 0, spin = 0, held = null;
+  orbit.addEventListener("pointerdown", (e) => { held = e.clientX; });
+  addEventListener("pointermove", (e) => {
+    if (held === null) return;
+    spin = (e.clientX - held) * 0.008;
+    turn += spin;
+    held = e.clientX;
+  });
+  ["pointerup", "pointercancel"].forEach((t) => addEventListener(t, () => (held = null)));
+  function drawOrbit() {
+    if (held === null) {
+      spin *= 0.95;
+      const slow = skills.some((s) => s.matches(":hover"));
+      turn += (slow ? 0 : 0.007) + spin;
+    }
+    const rx = Math.min(390, orbit.clientWidth / 2 - 50), ry = 150;
+    skills.forEach((skill, i) => {
+      const a = turn + (i / skills.length) * Math.PI * 2;
+      const depth = (Math.sin(a) + 1) / 2; // 0 al fondo, 1 delante
+      skill.style.transform = `translate(${Math.cos(a) * rx}px, ${Math.sin(a) * ry}px) scale(${0.72 + depth * 0.42})`;
+      skill.style.opacity = 0.5 + depth * 0.5;
+      skill.style.zIndex = depth > 0.5 ? 8 : 1; // por delante o por detrás del logo
+    });
+  }
+
   /* ---------- Bucle: barra de progreso y tiras ---------- */
   const progress = $(".progress"), strips = $(".strips");
   let previous = scrollY, velocity = 0;
@@ -156,6 +183,7 @@
     previous = scrollY;
     const max = document.documentElement.scrollHeight - innerHeight;
     progress.style.scale = `${max > 0 ? scrollY / max : 0} 1`;
+    if (onScreen(orbit)) drawOrbit();
     if (onScreen(strips)) rows.forEach((row) => {
       if (row.grab === null) {
         row.push *= 0.94;

@@ -76,8 +76,6 @@
 
   /* ---------- Contacto: Instagram ---------- */
   dialog.querySelector("[data-want]").addEventListener("click", () => {
-    const style = worlds[current].name;
-    Object.assign($("#chosen"), { textContent: `Te gusta el estilo ${style}: cuéntamelo por Instagram`, hidden: false });
     dialog.close();
     // Tras cerrar el visor el navegador devuelve el foco a la tarjeta: se baja después
     requestAnimationFrame(() => $("#contacto").scrollIntoView());

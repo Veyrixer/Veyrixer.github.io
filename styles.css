@@ -84,20 +84,27 @@ h1 { font-size: clamp(3.5rem, 9.4vw, 9rem); }
 
 /* ---------- Contacto ---------- */
 footer { padding-block: 130px 30px; }
-.contact { display: flex; flex-direction: column; align-items: center; text-align: center; }
-.chosen { margin-top: 30px; font: .74rem var(--mono); color: var(--lime); }
-.insta { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 56px; perspective: 700px; }
-.insta-tile { position: relative; width: clamp(150px, 20vw, 220px); aspect-ratio: 1; margin-bottom: 22px; transform-style: preserve-3d; transition: transform .25s ease-out; animation: floaty 4s ease-in-out infinite; }
+.about { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.roles { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 30px; list-style: none; }
+.roles li { padding: 12px 22px; border: 1px solid var(--line); border-radius: 99px; font-weight: 700; transition: background .3s, color .3s, translate .3s; }
+.roles li:hover { background: var(--lime); border-color: var(--lime); color: var(--ink); translate: 0 -4px; }
+.orbit { position: relative; width: 100%; height: 440px; margin-top: 20px; display: grid; place-items: center; }
+.skills { list-style: none; position: absolute; inset: 0; pointer-events: none; }
+.skills li { position: absolute; left: 50%; top: 50%; translate: -50% -50%; padding: 14px 24px; border: 1px solid var(--line); border-radius: 99px; background: rgba(28, 38, 30, .92); font: 800 clamp(.95rem, 2vw, 1.25rem) var(--sans); white-space: nowrap; pointer-events: auto; cursor: default; box-shadow: 0 18px 40px -18px #000; transition: background .3s, color .3s; }
+.skills li:hover { background: var(--lime); color: var(--ink); }
+.insta { position: relative; z-index: 5; display: block; perspective: 700px; }
+.handle { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 800; letter-spacing: -.05em; transition: color .3s; }
+.handle span { display: inline-block; color: var(--lime); transition: rotate .3s; }
+.handle:hover { color: var(--lime); }
+.handle:hover span { rotate: 45deg; }
+.insta-tile { display: block; position: relative; width: clamp(140px, 17vw, 190px); aspect-ratio: 1; transform-style: preserve-3d; transition: transform .25s ease-out; animation: floaty 4s ease-in-out infinite; }
 .insta-tile > * { position: absolute; inset: 0; }
 .insta-ring { inset: -12px !important; border-radius: 32%; background: conic-gradient(from var(--turn), #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5, #feda75); filter: blur(22px); opacity: .55; animation: turn 4s linear infinite; transition: opacity .3s, inset .3s; }
 .insta-face { border-radius: 28%; background: radial-gradient(circle at 28% 108%, #feda75 0 8%, #fa7e1e 26%, #d62976 46%, #962fbf 66%, #4f5bd5 92%); box-shadow: inset 0 2px 0 #ffffff55, 0 30px 60px -20px #000c; }
 .insta svg { width: 66%; height: 66%; margin: auto; fill: none; stroke: #fff; stroke-width: 7; transform: translateZ(30px); filter: drop-shadow(0 8px 10px #0006); }
 .insta svg .point { fill: #fff; stroke: none; }
 .insta:hover .insta-ring, .insta:focus-visible .insta-ring { inset: -24px !important; opacity: .95; }
-.insta strong { font-size: clamp(2.2rem, 5vw, 3.6rem); letter-spacing: -.05em; }
-.insta small { font: .72rem var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #b9beb5; transition: color .3s; }
-.insta:hover small { color: var(--lime); }
-.spark { position: absolute; left: calc(50% - 5px); top: clamp(70px, 10vw, 105px); width: 10px; height: 10px; border-radius: 50%; pointer-events: none; }
+.spark { position: absolute; left: calc(50% - 5px); top: calc(50% - 5px); width: 10px; height: 10px; border-radius: 50%; pointer-events: none; }
 @property --turn { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
 @keyframes turn { to { --turn: 360deg; } }
 @keyframes floaty { 50% { translate: 0 -12px; } }

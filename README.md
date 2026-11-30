@@ -19,6 +19,7 @@ Abre http://localhost:5173
 
 ## Personalizar
 
-- Contacto: el enlace de Instagram en `index.html`.
+- Sobre mí y enlace de Instagram: `index.html`.
+- Al cambiar un `.css` o `.js`, sube el número `?v=` en `index.html`.
 - Textos y servicios: `index.html`.
 - Colores: variables al principio de `styles.css`.
