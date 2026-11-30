@@ -74,46 +74,39 @@
     if (e.key === "ArrowLeft") show(current - 1);
   });
 
-  /* ---------- Contacto ---------- */
-  const form = $("#builder"), status = $("#status"), links = $("#links");
-  const contact = window.CONTACTO || {};
-  let style = "";
-  const message = () => {
-    const idea = new FormData(form).get("idea").trim();
-    return ["¡Hola Veyrixer! Quiero una web.", style && `Estilo: ${style}`, idea && `Mi idea: ${idea}`]
-      .filter(Boolean).join("\n");
-  };
-
-  // Un botón por cada dato de contacto rellenado en config.js
-  const anchors = [
-    contact.whatsapp && ["WhatsApp ↗", () => `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(message())}`],
-    contact.email && ["Email ↗", () => `mailto:${contact.email}?subject=${encodeURIComponent("Quiero una web")}&body=${encodeURIComponent(message())}`],
-    contact.instagram && ["Instagram ↗", () => `https://instagram.com/${encodeURIComponent(contact.instagram)}`]
-  ].filter(Boolean).map(([label, url]) => {
-    const a = el("a", { className: "btn", textContent: label, target: "_blank", rel: "noopener" });
-    links.append(a);
-    return () => (a.href = url());
-  });
-  const update = () => { status.textContent = ""; anchors.forEach((refresh) => refresh()); };
-  form.addEventListener("input", update);
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    try {
-      await navigator.clipboard.writeText(message());
-      status.textContent = "Mensaje copiado.";
-    } catch {
-      status.textContent = "No se ha podido copiar el mensaje.";
-    }
-  });
+  /* ---------- Contacto: Instagram ---------- */
   dialog.querySelector("[data-want]").addEventListener("click", () => {
-    style = worlds[current].name;
-    Object.assign($("#chosen"), { textContent: `Estilo elegido: ${style}`, hidden: false });
-    update();
+    const style = worlds[current].name;
+    Object.assign($("#chosen"), { textContent: `Te gusta el estilo ${style}: cuéntamelo por Instagram`, hidden: false });
     dialog.close();
     // Tras cerrar el visor el navegador devuelve el foco a la tarjeta: se baja después
     requestAnimationFrame(() => $("#contacto").scrollIntoView());
   });
-  update();
+
+  // El logo se inclina hacia el cursor y suelta destellos al tocarlo
+  const insta = $("#insta"), tile = insta.querySelector(".insta-tile");
+  insta.addEventListener("pointermove", (e) => {
+    const r = tile.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+    const limit = (v) => Math.max(-18, Math.min(18, v * 30));
+    tile.style.transform = `rotateX(${-limit(y)}deg) rotateY(${limit(x)}deg) scale(1.08)`;
+  });
+  insta.addEventListener("pointerleave", () => (tile.style.transform = ""));
+  function sparks() {
+    const colors = ["#feda75", "#fa7e1e", "#d62976", "#962fbf", "#4f5bd5", "#d8ff55"];
+    for (let i = 0; i < 22; i++) {
+      const dot = el("i", { className: "spark" });
+      dot.style.background = colors[i % colors.length];
+      tile.parentElement.append(dot);
+      const angle = (i / 22) * Math.PI * 2, far = 110 + Math.random() * 90;
+      dot.animate(
+        [{ translate: "0 0", scale: 1, opacity: 1 }, { translate: `${Math.cos(angle) * far}px ${Math.sin(angle) * far}px`, scale: 0, opacity: 0 }],
+        { duration: 700 + Math.random() * 400, easing: "cubic-bezier(.1,.7,.3,1)" }
+      ).finished.then(() => dot.remove());
+    }
+  }
+  insta.addEventListener("pointerenter", sparks);
+  insta.addEventListener("click", sparks);
 
   $("#year").textContent = new Date().getFullYear();
 })();

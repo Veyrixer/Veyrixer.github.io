@@ -31,7 +31,7 @@
     <div class="menu">
       <a href="#inmersion">Sumergirse</a>
       <a href="#mundos">Mundos</a>
-      <a class="btn" href="#contacto">Hablemos ↗</a>
+      <a class="btn" href="#contacto">Hablemos ↓</a>
     </div>
   </nav>
 
@@ -94,15 +94,23 @@
   </main>
 
   <footer id="contacto">
-    <form id="builder" class="wrap">
+    <div class="contact wrap">
       <h2>¿Creamos<br><em>la tuya?</em></h2>
       <p class="chosen" id="chosen" hidden></p>
-      <label class="idea"><span class="sr">Tu idea</span>
-        <textarea name="idea" rows="2" maxlength="600" placeholder="Cuéntame tu idea…"></textarea>
-      </label>
-      <div class="buttons" id="links"><button type="submit" class="btn primary">Copiar mensaje →</button></div>
-      <p class="status" id="status" aria-live="polite"></p>
-    </form>
+      <a class="insta" id="insta" href="https://www.instagram.com/biqk/" target="_blank" rel="noopener" aria-label="Escríbeme en Instagram: @biqk (se abre en una pestaña nueva)">
+        <span class="insta-tile">
+          <span class="insta-ring"></span>
+          <span class="insta-face"></span>
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <rect x="12" y="12" width="76" height="76" rx="23"/>
+            <circle cx="50" cy="50" r="18"/>
+            <circle class="point" cx="72" cy="28" r="5.5"/>
+          </svg>
+        </span>
+        <strong>@biqk</strong>
+        <small>Escríbeme por Instagram ↗</small>
+      </a>
+    </div>
     <div class="wordmark wrap"><canvas id="wordmark" role="img" aria-label="Veyrixer"></canvas></div>
     <div class="foot wrap"><span>© <span id="year"></span> VEYRIXER</span><span>FOTOS: UNSPLASH</span><a href="#inicio">ARRIBA ↑</a></div>
   </footer>
@@ -128,7 +136,6 @@
 
   <div class="cursor" aria-hidden="true"><span></span></div>
 
-  <script src="config.js"></script>
   <script src="main.js"></script>
   <script src="effects.js"></script>
   <script src="motion.js"></script>

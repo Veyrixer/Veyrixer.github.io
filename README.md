@@ -19,6 +19,6 @@ Abre http://localhost:5173
 
 ## Personalizar
 
-- Contacto: `config.js` (lo que pongas será público).
+- Contacto: el enlace de Instagram en `index.html`.
 - Textos y servicios: `index.html`.
 - Colores: variables al principio de `styles.css`.
