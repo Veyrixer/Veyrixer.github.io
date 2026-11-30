@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101512">
+  <title>Veyrixer — Webs en las que dan ganas de entrar</title>
+  <meta name="description" content="Veyrixer crea páginas web visuales, inmersivas e interactivas.">
+  <meta property="og:title" content="Veyrixer">
+  <meta property="og:description" content="Páginas web visuales, inmersivas e interactivas.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+  <script>
+    // Respeta "reducir movimiento" del sistema, salvo que el visitante lo active.
+    (() => {
+      let choice = null;
+      try { choice = localStorage.getItem("veyrixer-motion"); } catch {}
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const calm = choice ? choice === "off" : reduced;
+      document.documentElement.classList.toggle("calm", calm);
+      document.documentElement.classList.toggle("reduced-system", reduced);
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">
+    { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    } }
+  </script>
+</head>
+<body>
+  <nav aria-label="Principal">
+    <a class="brand" href="#inicio">Veyri<em>x</em>er</a>
+    <div class="menu">
+      <a href="#inmersion">Sumergirse</a>
+      <a href="#mundos">Mundos</a>
+      <a class="btn" href="#contacto">Hablemos ↗</a>
+    </div>
+  </nav>
+
+  <header class="top" id="inicio">
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="hero wrap">
+      <div class="controls" role="group" aria-label="Personalizar la figura 3D">
+        <button type="button" data-finish="lima" aria-label="Acabado lima" aria-pressed="true"></button>
+        <button type="button" data-finish="cromo" aria-label="Acabado cromo" aria-pressed="false"></button>
+        <button type="button" data-finish="holo" aria-label="Acabado holográfico" aria-pressed="false"></button>
+        <button type="button" data-finish="malla" aria-label="Acabado de malla" aria-pressed="false"></button>
+        <button type="button" id="shape">Cambiar forma ↻</button>
+      </div>
+      <h1>Entra en<br><em>tu próxima</em> web.</h1>
+      <a class="down" href="#inmersion"><span>↓</span> Sumérgete</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Túnel de fotos: se atraviesa al hacer scroll -->
+    <section class="tunnel" id="inmersion" aria-label="Recorrido por fotografías">
+      <div class="tunnel-view">
+        <div class="world" aria-hidden="true"></div>
+        <p class="word">Mira.</p>
+        <p class="word"><em>Siente.</em></p>
+        <p class="word">Entra.</p>
+        <i class="depth" aria-hidden="true"></i>
+      </div>
+    </section>
+
+    <!-- Galería horizontal de conceptos -->
+    <section class="worlds" id="mundos">
+      <div class="worlds-view">
+        <div class="worlds-head">
+          <h2>Elige un <em>mundo.</em></h2>
+          <p>Conceptos de ejemplo · toca para entrar</p>
+        </div>
+        <div class="track"></div>
+      </div>
+    </section>
+
+    <!-- Lupa de color -->
+    <section class="lens" aria-label="Mueve el cursor para dar color a la fotografía">
+      <img class="grey" src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1800&q=75" alt="" loading="lazy">
+      <img class="colour" src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1800&q=75" alt="Fiesta con confeti" loading="lazy">
+      <h2>Dale <em>color.</em></h2>
+      <p>Mueve el cursor o el dedo</p>
+    </section>
+  </main>
+
+  <footer id="contacto">
+    <form id="builder" class="wrap">
+      <h2>¿Creamos<br><em>la tuya?</em></h2>
+      <p class="chosen" id="chosen" hidden></p>
+      <label class="idea"><span class="sr">Tu idea</span>
+        <textarea name="idea" rows="2" maxlength="600" placeholder="Cuéntame tu idea…"></textarea>
+      </label>
+      <div class="buttons" id="links"><button type="submit" class="btn primary">Copiar mensaje →</button></div>
+      <p class="status" id="status" aria-live="polite"></p>
+    </form>
+    <div class="wordmark wrap"><canvas id="wordmark" role="img" aria-label="Veyrixer"></canvas></div>
+    <div class="foot wrap"><span>© <span id="year"></span> VEYRIXER</span><span>FOTOS: UNSPLASH</span><a href="#inicio">ARRIBA ↑</a></div>
+  </footer>
+
+  <dialog class="site" id="site" aria-labelledby="site-title">
+    <div class="site-bar">
+      <button type="button" data-close>✕ Cerrar</button>
+      <span id="site-tag"></span>
+      <button type="button" data-next>Siguiente →</button>
+    </div>
+    <div class="site-scroll">
+      <div class="site-hero">
+        <img id="site-photo" alt="">
+        <div><p id="site-brand"></p><h3 id="site-title"></h3></div>
+      </div>
+      <div class="site-grid"><img id="site-a" alt=""><img id="site-b" alt=""></div>
+      <div class="site-end">
+        <p id="site-text"></p>
+        <button type="button" class="btn primary" data-want>Quiero una así →</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="cursor-tag" aria-hidden="true">Entrar ↗</div>
+  <button type="button" class="btn motion" id="motion"></button>
+
+  <script src="config.js"></script>
+  <script src="main.js"></script>
+  <script src="effects.js"></script>
+  <script type="module" src="scene.js"></script>
+</body>
+</html>
