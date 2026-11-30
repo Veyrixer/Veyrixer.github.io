@@ -14,17 +14,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://images.unsplash.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
-  <script>
-    // Respeta "reducir movimiento" del sistema, salvo que el visitante lo active.
-    (() => {
-      let choice = null;
-      try { choice = localStorage.getItem("veyrixer-motion"); } catch {}
-      const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const calm = choice ? choice === "off" : reduced;
-      document.documentElement.classList.toggle("calm", calm);
-      document.documentElement.classList.toggle("reduced-system", reduced);
-    })();
-  </script>
   <link rel="stylesheet" href="styles.css">
   <script type="importmap">
     { "imports": {
@@ -34,6 +23,9 @@
   </script>
 </head>
 <body>
+  <div class="loader" aria-hidden="true"><p>Veyri<em>x</em>er</p><i></i></div>
+  <div class="progress" aria-hidden="true"></div>
+
   <nav aria-label="Principal">
     <a class="brand" href="#inicio">Veyri<em>x</em>er</a>
     <div class="menu">
@@ -70,12 +62,18 @@
       </div>
     </section>
 
+    <!-- Tiras de fotos en movimiento: se arrastran y se abren -->
+    <section class="strips" aria-label="Fotografías en movimiento">
+      <div class="strip-row"></div>
+      <div class="strip-row"></div>
+    </section>
+
     <!-- Galería horizontal de conceptos -->
     <section class="worlds" id="mundos">
       <div class="worlds-view">
         <div class="worlds-head">
           <h2>Elige un <em>mundo.</em></h2>
-          <p>Conceptos de ejemplo · toca para entrar</p>
+          <p>Conceptos de ejemplo · arrastra o toca</p>
         </div>
         <div class="track"></div>
       </div>
@@ -87,6 +85,11 @@
       <img class="colour" src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1800&q=75" alt="Fiesta con confeti" loading="lazy">
       <h2>Dale <em>color.</em></h2>
       <p>Mueve el cursor o el dedo</p>
+    </section>
+
+    <!-- Estela de fotos que sigue al cursor -->
+    <section class="trail" aria-label="Mueve el cursor para dejar un rastro de fotografías">
+      <h2>Muévete.<br><em>Crea.</em></h2>
     </section>
   </main>
 
@@ -123,12 +126,12 @@
     </div>
   </dialog>
 
-  <div class="cursor-tag" aria-hidden="true">Entrar ↗</div>
-  <button type="button" class="btn motion" id="motion"></button>
+  <div class="cursor" aria-hidden="true"><span></span></div>
 
   <script src="config.js"></script>
   <script src="main.js"></script>
   <script src="effects.js"></script>
+  <script src="motion.js"></script>
   <script type="module" src="scene.js"></script>
 </body>
 </html>

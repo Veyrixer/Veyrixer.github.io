@@ -1,7 +1,6 @@
 // Fotografías (Unsplash), galería de conceptos, visor a pantalla completa y contacto.
 (() => {
   const $ = (s) => document.querySelector(s);
-  const calm = document.documentElement.classList.contains("calm");
   const photo = (id, width = 900) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${width}&q=75`;
   const el = (tag, props = {}) => Object.assign(document.createElement(tag), props);
 
@@ -44,7 +43,7 @@
       Object.assign($(id), { src: photo(w.photos[n], n ? 1100 : 1800), alt: `${w.name}, imagen ${n + 1}` });
     });
     $(".site-scroll").scrollTop = 0;
-    if (!calm) $(".site-hero").animate(
+    $(".site-hero").animate(
       [{ clipPath: "inset(12% 18% round 30px)", opacity: 0.3 }, { clipPath: "inset(0% 0% round 0px)", opacity: 1 }],
       { duration: 700, easing: "cubic-bezier(.2,.8,.2,1)" }
     );
@@ -115,14 +114,6 @@
     requestAnimationFrame(() => $("#contacto").scrollIntoView());
   });
   update();
-
-  /* Botón de movimiento: solo aparece si el sistema pide reducirlo */
-  const motion = $("#motion");
-  motion.textContent = calm ? "▶ Activar movimiento" : "❚❚ Pausar movimiento";
-  motion.addEventListener("click", () => {
-    try { localStorage.setItem("veyrixer-motion", calm ? "on" : "off"); } catch {}
-    location.reload();
-  });
 
   $("#year").textContent = new Date().getFullYear();
 })();

@@ -1,6 +1,5 @@
 // Efectos: túnel 3D, galería horizontal, lupa de color y nombre en partículas.
 (() => {
-  const calm = document.documentElement.classList.contains("calm");
   const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
   const clamp = (v) => Math.max(0, Math.min(1, v));
   const progress = (section) => {
@@ -24,13 +23,12 @@
   const cards = [...track.children];
   let travel = 0;
   function measure() {
-    if (calm) return;
     travel = Math.max(0, track.scrollWidth - document.documentElement.clientWidth);
     gallery.style.height = `${travel + innerHeight}px`;
   }
 
   let target = 0, shown = 0;
-  function drawTunnel(p) {
+  function drawTunnel(p, time = 0) {
     const move = p * (photos.length * GAP + 300);
     photos.forEach((img, i) => {
       const z = move - i * GAP - 250;
@@ -38,7 +36,7 @@
       const opacity = clamp((z + 3600) / 1600) * clamp((720 - z) / 420);
       img.style.opacity = opacity;
       img.style.visibility = opacity ? "visible" : "hidden";
-      img.style.transform = `translate(-50%, -50%) translate3d(${x}vw, ${y}vh, ${z}px) rotateY(${-x * 0.35}deg)`;
+      img.style.transform = `translate(-50%, -50%) translate3d(${x}vw, calc(${y}vh + ${Math.sin(time / 900 + i * 1.7) * 18}px), ${z}px) rotateY(${-x * 0.35 + Math.sin(time / 1400 + i) * 7}deg) rotateZ(${Math.sin(time / 1700 + i * 2) * 3}deg)`;
     });
     words.forEach((word, i) => {
       const local = (p - i / words.length) * words.length; // 0..1 mientras le toca
@@ -63,40 +61,31 @@
     });
   }
 
-  if (!calm) {
-    // El avance se suaviza para que el recorrido se sienta fluido
-    (function frame() {
-      target = progress(tunnel);
-      const r = tunnel.getBoundingClientRect();
-      if (r.bottom > 0 && r.top < innerHeight) {
-        shown += (target - shown) * 0.09;
-        drawTunnel(shown);
-      } else shown = target;
-      const g = gallery.getBoundingClientRect();
-      if (g.bottom > 0 && g.top < innerHeight) drawGallery();
-      requestAnimationFrame(frame);
-    })();
-    new ResizeObserver(measure).observe(track);
-    addEventListener("resize", measure);
-    measure();
-    // Con teclado: desplazar la página hasta la tarjeta enfocada
-    cards.forEach((card, i) => card.addEventListener("focus", () => {
-      if (!card.matches(":focus-visible")) return;
-      scrollTo({ top: gallery.offsetTop + (i / (cards.length - 1)) * travel, behavior: "instant" });
-    }));
-  }
+  // El avance se suaviza para que el recorrido se sienta fluido
+  (function frame(time = 0) {
+    target = progress(tunnel);
+    const r = tunnel.getBoundingClientRect();
+    if (r.bottom > 0 && r.top < innerHeight) {
+      shown += (target - shown) * 0.09;
+      drawTunnel(shown, time);
+    } else shown = target;
+    const g = gallery.getBoundingClientRect();
+    if (g.bottom > 0 && g.top < innerHeight) drawGallery();
+    requestAnimationFrame(frame);
+  })();
+  new ResizeObserver(measure).observe(track);
+  addEventListener("resize", measure);
+  measure();
+  // Con teclado: desplazar la página hasta la tarjeta enfocada
+  cards.forEach((card, i) => card.addEventListener("focus", () => {
+    if (!card.matches(":focus-visible")) return;
+    scrollTo({ top: gallery.offsetTop + (i / (cards.length - 1)) * travel, behavior: "instant" });
+  }));
 
-  if (fine && !calm) {
-    const tag = document.querySelector(".cursor-tag");
-    addEventListener("pointermove", (e) => {
-      const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
-      world.style.transform = `rotateY(${x * 14}deg) rotateX(${-y * 10}deg)`;
-      tag.style.translate = `${e.clientX}px ${e.clientY}px`;
-      tag.classList.toggle("on", !!e.target.closest(".world-card"));
-    });
-    addEventListener("scroll", () => tag.classList.remove("on"), { passive: true });
-    track.addEventListener("click", () => tag.classList.remove("on"));
-  }
+  if (fine) addEventListener("pointermove", (e) => {
+    const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
+    world.style.transform = `rotateY(${x * 18}deg) rotateX(${-y * 14}deg)`;
+  });
 
   /* ---------- Lupa de color ---------- */
   const lens = document.querySelector(".lens");
@@ -111,7 +100,7 @@
     aim(e.clientX - r.left, e.clientY - r.top);
   }));
   lens.addEventListener("pointerleave", () => (used = false));
-  if (!calm) (function drift(time = 0) {
+  (function drift(time = 0) {
     // Sin cursor encima, la lupa se pasea sola
     if (!used) aim(lens.clientWidth * (0.5 + Math.sin(time / 1700) * 0.28), lens.clientHeight * (0.5 + Math.cos(time / 1300) * 0.2));
     requestAnimationFrame(drift);
@@ -161,7 +150,7 @@
         if (data[i + 3] < 140) continue;
         dots.push({
           tx: px, ty: py, z: Math.random(),
-          x: calm ? px : Math.random() * width, y: calm ? py : Math.random() * height,
+          x: Math.random() * width, y: Math.random() * height,
           vx: 0, vy: 0, size: step * 0.66,
           color: data[i + 2] < 160 ? "#d8ff55" : "#ffffff"
         });
@@ -174,21 +163,18 @@
   function paint(time) {
     ctx.clearRect(0, 0, width, height);
     for (const d of dots) {
-      let size = d.size;
-      if (!calm) {
-        const dx = d.x - pointer.x, dy = d.y - pointer.y, dist = Math.hypot(dx, dy) || 1;
-        if (dist < 110) {
-          const push = (1 - dist / 110) * (3 + d.z * 4);
-          d.vx += (dx / dist) * push;
-          d.vy += (dy / dist) * push;
-        }
-        d.vx = (d.vx + (d.tx - d.x) * 0.035) * 0.84;
-        d.vy = (d.vy + (d.ty + Math.sin(time * 0.002 + d.tx * 0.018) * 3 - d.y) * 0.035) * 0.84;
-        d.x += d.vx;
-        d.y += d.vy;
-        // Las partículas desplazadas crecen: sensación de profundidad
-        size = d.size * (1 + Math.min(1.6, Math.hypot(d.x - d.tx, d.y - d.ty) / 45) * d.z);
+      const dx = d.x - pointer.x, dy = d.y - pointer.y, dist = Math.hypot(dx, dy) || 1;
+      if (dist < 110) {
+        const push = (1 - dist / 110) * (3 + d.z * 4);
+        d.vx += (dx / dist) * push;
+        d.vy += (dy / dist) * push;
       }
+      d.vx = (d.vx + (d.tx - d.x) * 0.035) * 0.84;
+      d.vy = (d.vy + (d.ty + Math.sin(time * 0.002 + d.tx * 0.018) * 3 - d.y) * 0.035) * 0.84;
+      d.x += d.vx;
+      d.y += d.vy;
+      // Las partículas desplazadas crecen: sensación de profundidad
+      const size = d.size * (1 + Math.min(1.6, Math.hypot(d.x - d.tx, d.y - d.ty) / 45) * d.z);
       ctx.fillStyle = d.color;
       ctx.fillRect(d.x - size / 2, d.y - size / 2, size, size);
     }
@@ -196,7 +182,7 @@
 
   function loop(time) {
     paint(time);
-    raf = visible && !calm ? requestAnimationFrame(loop) : 0;
+    raf = visible ? requestAnimationFrame(loop) : 0;
   }
 
   const move = (e) => {
@@ -207,7 +193,7 @@
   canvas.addEventListener("pointermove", move);
   canvas.addEventListener("pointerdown", (e) => {
     move(e);
-    if (!calm) for (const d of dots) { d.vx += (Math.random() - 0.5) * 38; d.vy += (Math.random() - 0.5) * 38; }
+    for (const d of dots) { d.vx += (Math.random() - 0.5) * 38; d.vy += (Math.random() - 0.5) * 38; }
   });
   ["pointerleave", "pointercancel"].forEach((t) => canvas.addEventListener(t, () => (pointer.x = pointer.y = -9999)));
 

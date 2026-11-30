@@ -1,6 +1,5 @@
 // Portada 3D: cinta metálica que cambia de forma y acabado, rodeada de partículas.
 const canvas = document.getElementById("scene");
-const calm = document.documentElement.classList.contains("calm");
 
 try {
   const THREE = await import("three");
@@ -129,13 +128,12 @@ try {
   function nextShape() {
     from.set(position.array);
     current = (current + 1) % forms.length;
-    morph = calm ? 0.999 : 0;
-    burst = calm ? 0 : 1;
-    if (calm) draw(0);
+    morph = 0;
+    burst = 1;
   }
   function updateShape(dt) {
     if (morph >= 1) return;
-    morph = Math.min(1, calm ? 1 : morph + dt * 0.9);
+    morph = Math.min(1, morph + dt * 0.9);
     const t = morph < 0.5 ? 4 * morph ** 3 : 1 - (-2 * morph + 2) ** 3 / 2;
     const to = forms[current], arr = position.array;
     for (let i = 0; i < arr.length; i++) arr[i] = from[i] + (to[i] - from[i]) * t;
@@ -146,7 +144,7 @@ try {
   document.querySelectorAll("[data-finish]").forEach((button) => button.addEventListener("click", () => {
     document.querySelectorAll("[data-finish]").forEach((b) => b.setAttribute("aria-pressed", b === button));
     setFinish(button.dataset.finish);
-    burst = calm ? 0 : 0.7;
+    burst = 0.7;
     draw(0);
   }));
   document.getElementById("shape").addEventListener("click", nextShape);
@@ -178,7 +176,6 @@ try {
     dragY += spinY;
     dragX += spinX;
     grabbed = { x: e.clientX, y: e.clientY };
-    if (calm) draw(0);
   });
   canvas.addEventListener("pointerdown", (e) => {
     grabbed = { x: e.clientX, y: e.clientY };
@@ -192,12 +189,12 @@ try {
   });
   addEventListener("pointercancel", () => (grabbed = null));
 
-  let time = 0, lookX = 0, lookY = 0, intro = calm ? 1 : 0;
+  let time = 0, lookX = 0, lookY = 0, intro = 0;
   function draw(dt) {
     time += dt;
     intro = Math.min(1, intro + dt * 0.6);
     const enter = 1 - (1 - intro) ** 3;
-    const scroll = calm ? 0 : Math.min(1, scrollY / canvas.clientHeight);
+    const scroll = Math.min(1, scrollY / canvas.clientHeight);
     updateShape(dt);
     burst *= Math.pow(0.08, dt);
     if (!grabbed) {
@@ -228,16 +225,14 @@ try {
   resize();
   draw(0);
 
-  if (!calm) {
-    let last = 0;
-    new IntersectionObserver(([entry]) => {
-      last = performance.now();
-      renderer.setAnimationLoop(entry.isIntersecting ? (now) => {
-        draw(Math.max(0, Math.min((now - last) / 1000, 0.05)));
-        last = now;
-      } : null);
-    }).observe(canvas);
-  }
+  let last = 0;
+  new IntersectionObserver(([entry]) => {
+    last = performance.now();
+    renderer.setAnimationLoop(entry.isIntersecting ? (now) => {
+      draw(Math.max(0, Math.min((now - last) / 1000, 0.05)));
+      last = now;
+    } : null);
+  }).observe(canvas);
 } catch (error) {
   console.warn("3D no disponible:", error);
   document.documentElement.classList.add("no-webgl");
